@@ -165,6 +165,93 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Qubriq.Domain.Entities.Compliance.ComplianceAlert", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("EWayBillId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<bool>("IsResolved")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("Message")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("varchar(300)");
+
+                    b.Property<string>("Severity")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<Guid>("ShipmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EWayBillId");
+
+                    b.ToTable("ComplianceAlerts");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.Compliance.EWayBill", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("BillNumber")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("ExtensionCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LastExtensionReason")
+                        .HasMaxLength(250)
+                        .HasColumnType("varchar(250)");
+
+                    b.Property<Guid>("ShipmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("ValidFromUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("ValidUntilUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid?>("VehicleId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BillNumber")
+                        .IsUnique();
+
+                    b.ToTable("EWayBills");
+                });
+
             modelBuilder.Entity("Qubriq.Domain.Entities.Fleet.Driver", b =>
                 {
                     b.Property<Guid>("Id")
@@ -645,6 +732,17 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("Qubriq.Domain.Entities.Compliance.ComplianceAlert", b =>
+                {
+                    b.HasOne("Qubriq.Domain.Entities.Compliance.EWayBill", "EWayBill")
+                        .WithMany("Alerts")
+                        .HasForeignKey("EWayBillId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("EWayBill");
+                });
+
             modelBuilder.Entity("Qubriq.Domain.Entities.Fleet.Vehicle", b =>
                 {
                     b.HasOne("Qubriq.Domain.Entities.Fleet.Driver", "Driver")
@@ -709,6 +807,11 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.Navigation("ExternalLogins");
 
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.Compliance.EWayBill", b =>
+                {
+                    b.Navigation("Alerts");
                 });
 
             modelBuilder.Entity("Qubriq.Domain.Entities.LoadPlanning.LoadPlan", b =>

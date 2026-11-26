@@ -32,3 +32,8 @@ All notable changes to **Qubriq** will be documented in this file.
 - Implemented `RoutePlan` and `RouteStop` entities with `AddRouting` migration.
 - Added `IRoutingProvider`, `OpenRouteServiceProvider` (fails clearly with 503 if `ROUTING_API_KEY` is unconfigured), and `RoutePlanningService`.
 - Built `RoutesPage` for multi-stop deadline-aware route computation.
+
+### Phase 6 — E-Way Bill Compliance
+- Implemented `EWayBill` and `ComplianceAlert` entities with `AddCompliance` migration.
+- Added validity evaluation against predicted delivery, extension workflow, and `EWayBillMonitorJob` background evaluator.
+- Built `EWayBillsPage` with registration, extension actions, and active alert monitoring.

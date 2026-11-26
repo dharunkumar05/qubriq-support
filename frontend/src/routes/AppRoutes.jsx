@@ -9,6 +9,7 @@ const BookingsPage = lazy(() => import('../pages/BookingsPage'));
 const FleetPage = lazy(() => import('../pages/FleetPage'));
 const LoadPlanPage = lazy(() => import('../pages/LoadPlanPage'));
 const RoutesPage = lazy(() => import('../pages/RoutesPage'));
+const EWayBillsPage = lazy(() => import('../pages/EWayBillsPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -55,6 +56,7 @@ export const MODULE_DEFINITIONS = [
     path: '/ewaybills',
     title: 'E-Way Bill Compliance',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer'],
+    component: EWayBillsPage,
     description: 'Validity monitoring, risk alerts, and extension requests.',
   },
   {

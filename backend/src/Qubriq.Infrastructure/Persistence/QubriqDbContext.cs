@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Qubriq.Domain.Entities.Auth;
+using Qubriq.Domain.Entities.Compliance;
 using Qubriq.Domain.Entities.Fleet;
 using Qubriq.Domain.Entities.LoadPlanning;
 using Qubriq.Domain.Entities.Routing;
@@ -26,6 +27,8 @@ public class QubriqDbContext : DbContext
     public DbSet<UnplacedLoadItem> UnplacedLoadItems => Set<UnplacedLoadItem>();
     public DbSet<RoutePlan> RoutePlans => Set<RoutePlan>();
     public DbSet<RouteStop> RouteStops => Set<RouteStop>();
+    public DbSet<EWayBill> EWayBills => Set<EWayBill>();
+    public DbSet<ComplianceAlert> ComplianceAlerts => Set<ComplianceAlert>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

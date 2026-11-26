@@ -2,11 +2,13 @@ using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using Qubriq.Application.Auth.Interfaces;
 using Qubriq.Application.Auth.Validators;
+using Qubriq.Application.Compliance.Interfaces;
 using Qubriq.Application.Fleet.Interfaces;
 using Qubriq.Application.LoadPlanning.Interfaces;
 using Qubriq.Application.Routing.Interfaces;
 using Qubriq.Application.Shipments.Interfaces;
 using Qubriq.Infrastructure.Auth;
+using Qubriq.Infrastructure.Compliance;
 using Qubriq.Infrastructure.Fleet;
 using Qubriq.Infrastructure.LoadPlanning;
 using Qubriq.Infrastructure.Routing;
@@ -27,6 +29,8 @@ public static class DependencyInjection
         services.AddScoped<ILoadPlanningService, LoadPlanningService>();
         services.AddHttpClient<IRoutingProvider, OpenRouteServiceProvider>();
         services.AddScoped<IRoutePlanningService, RoutePlanningService>();
+        services.AddScoped<IEWayBillService, EWayBillService>();
+        services.AddHostedService<EWayBillMonitorJob>();
         return services;
     }
 }
