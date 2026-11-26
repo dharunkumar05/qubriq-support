@@ -5,6 +5,7 @@ using Qubriq.Domain.Entities.Fleet;
 using Qubriq.Domain.Entities.LoadPlanning;
 using Qubriq.Domain.Entities.Routing;
 using Qubriq.Domain.Entities.Shipments;
+using Qubriq.Domain.Entities.Tracking;
 
 namespace Qubriq.Infrastructure.Persistence;
 
@@ -29,6 +30,8 @@ public class QubriqDbContext : DbContext
     public DbSet<RouteStop> RouteStops => Set<RouteStop>();
     public DbSet<EWayBill> EWayBills => Set<EWayBill>();
     public DbSet<ComplianceAlert> ComplianceAlerts => Set<ComplianceAlert>();
+    public DbSet<GpsPing> GpsPings => Set<GpsPing>();
+    public DbSet<ShipmentTimelineEvent> ShipmentTimelineEvents => Set<ShipmentTimelineEvent>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -37,3 +37,8 @@ All notable changes to **Qubriq** will be documented in this file.
 - Implemented `EWayBill` and `ComplianceAlert` entities with `AddCompliance` migration.
 - Added validity evaluation against predicted delivery, extension workflow, and `EWayBillMonitorJob` background evaluator.
 - Built `EWayBillsPage` with registration, extension actions, and active alert monitoring.
+
+### Phase 7 — Real-Time Tracking
+- Implemented `GpsPing` and `ShipmentTimelineEvent` entities with `AddTracking` migration.
+- Added GPS telemetry ingestion, vehicle dispatch, and SignalR `TrackingHub` (`/hubs/tracking`).
+- Built `TrackingPage` with Leaflet + OpenStreetMap live map, SignalR updates, and shipment timeline.

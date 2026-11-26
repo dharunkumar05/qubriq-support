@@ -10,6 +10,7 @@ const FleetPage = lazy(() => import('../pages/FleetPage'));
 const LoadPlanPage = lazy(() => import('../pages/LoadPlanPage'));
 const RoutesPage = lazy(() => import('../pages/RoutesPage'));
 const EWayBillsPage = lazy(() => import('../pages/EWayBillsPage'));
+const TrackingPage = lazy(() => import('../pages/TrackingPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -64,6 +65,7 @@ export const MODULE_DEFINITIONS = [
     path: '/tracking',
     title: 'Real-Time Tracking',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer', 'ShipmentRecipient'],
+    component: TrackingPage,
     description: 'Live GPS map, SignalR updates, and shipment timeline.',
   },
   {

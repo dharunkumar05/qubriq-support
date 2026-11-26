@@ -7,12 +7,14 @@ using Qubriq.Application.Fleet.Interfaces;
 using Qubriq.Application.LoadPlanning.Interfaces;
 using Qubriq.Application.Routing.Interfaces;
 using Qubriq.Application.Shipments.Interfaces;
+using Qubriq.Application.Tracking.Interfaces;
 using Qubriq.Infrastructure.Auth;
 using Qubriq.Infrastructure.Compliance;
 using Qubriq.Infrastructure.Fleet;
 using Qubriq.Infrastructure.LoadPlanning;
 using Qubriq.Infrastructure.Routing;
 using Qubriq.Infrastructure.Shipments;
+using Qubriq.Infrastructure.Tracking;
 
 namespace Qubriq.Infrastructure;
 
@@ -31,6 +33,7 @@ public static class DependencyInjection
         services.AddScoped<IRoutePlanningService, RoutePlanningService>();
         services.AddScoped<IEWayBillService, EWayBillService>();
         services.AddHostedService<EWayBillMonitorJob>();
+        services.AddScoped<ITrackingService, TrackingService>();
         return services;
     }
 }

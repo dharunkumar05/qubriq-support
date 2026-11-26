@@ -6,7 +6,10 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
+using Qubriq.Api.Hubs;
 using Qubriq.Api.Middleware;
+using Qubriq.Api.Services;
+using Qubriq.Application.Tracking.Interfaces;
 using Qubriq.Infrastructure;
 using Qubriq.Infrastructure.Persistence;
 using Serilog;
@@ -75,6 +78,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 
 builder.Services.AddAuthorization();
+builder.Services.AddSignalR();
+builder.Services.AddScoped<ITrackingNotifier, SignalRTrackingNotifier>();
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -137,6 +142,7 @@ app.UseCors("FrontendPolicy");
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHub<TrackingHub>("/hubs/tracking");
 
 app.MapHealthChecks("/health", new HealthCheckOptions
 {
