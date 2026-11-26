@@ -17,3 +17,8 @@ All notable changes to **Qubriq** will be documented in this file.
 - Implemented `Shipment` and `CargoItem` entities with EF Core `AddShipments` migration.
 - Added role-scoped shipment CRUD, status lifecycle (`Booked → Planned → Loaded → InTransit → Delivered / Exception / Cancelled`), and cancellation endpoint.
 - Built `BookingsPage` with dynamic cargo item entry and empty/error/loading states.
+
+### Phase 3 — Fleet & Capacity Planning
+- Implemented `Vehicle` and `Driver` entities with EF Core `AddFleet` migration.
+- Added Vehicle/Driver CRUD, driver assignment, and best-fit capacity consolidation engine (weight + volume utilization).
+- Built `FleetPage` with vehicle/driver management, utilization display, and shipment allocation.

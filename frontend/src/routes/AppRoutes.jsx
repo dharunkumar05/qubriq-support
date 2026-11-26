@@ -6,6 +6,7 @@ const LandingPage = lazy(() => import('../pages/LandingPage'));
 const OAuthCallbackPage = lazy(() => import('../pages/OAuthCallbackPage'));
 const UsersPage = lazy(() => import('../pages/UsersPage'));
 const BookingsPage = lazy(() => import('../pages/BookingsPage'));
+const FleetPage = lazy(() => import('../pages/FleetPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -28,6 +29,7 @@ export const MODULE_DEFINITIONS = [
     path: '/fleet',
     title: 'Fleet & Capacity',
     roles: ['Admin', 'Dispatcher'],
+    component: FleetPage,
     description: 'Manage vehicles, drivers, and capacity allocation.',
   },
   {
