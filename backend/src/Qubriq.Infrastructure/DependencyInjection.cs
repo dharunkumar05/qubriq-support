@@ -6,6 +6,7 @@ using Qubriq.Application.Compliance.Interfaces;
 using Qubriq.Application.Delivery.Interfaces;
 using Qubriq.Application.Fleet.Interfaces;
 using Qubriq.Application.LoadPlanning.Interfaces;
+using Qubriq.Application.ML.Interfaces;
 using Qubriq.Application.Routing.Interfaces;
 using Qubriq.Application.Shipments.Interfaces;
 using Qubriq.Application.Tracking.Interfaces;
@@ -14,6 +15,7 @@ using Qubriq.Infrastructure.Compliance;
 using Qubriq.Infrastructure.Delivery;
 using Qubriq.Infrastructure.Fleet;
 using Qubriq.Infrastructure.LoadPlanning;
+using Qubriq.Infrastructure.ML;
 using Qubriq.Infrastructure.Routing;
 using Qubriq.Infrastructure.Shipments;
 using Qubriq.Infrastructure.Tracking;
@@ -38,6 +40,7 @@ public static class DependencyInjection
         services.AddScoped<ITrackingService, TrackingService>();
         services.AddScoped<IEmailSender, SmtpEmailSender>();
         services.AddScoped<IDeliveryNotificationService, DeliveryNotificationService>();
+        services.AddScoped<IMlPredictionService, MlPredictionService>();
         return services;
     }
 }

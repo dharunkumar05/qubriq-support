@@ -555,6 +555,49 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.ToTable("UnplacedLoadItems");
                 });
 
+            modelBuilder.Entity("Qubriq.Domain.Entities.ML.MlModelVersion", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<double>("Accuracy")
+                        .HasColumnType("double");
+
+                    b.Property<double>("Auc")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("F1Score")
+                        .HasColumnType("double");
+
+                    b.Property<string>("FilePath")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<string>("ModelType")
+                        .IsRequired()
+                        .HasColumnType("longtext");
+
+                    b.Property<DateTime>("TrainedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("TrainingSamples")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("Version")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MlModelVersions");
+                });
+
             modelBuilder.Entity("Qubriq.Domain.Entities.Routing.RoutePlan", b =>
                 {
                     b.Property<Guid>("Id")

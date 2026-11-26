@@ -4,6 +4,7 @@ using Qubriq.Domain.Entities.Compliance;
 using Qubriq.Domain.Entities.Delivery;
 using Qubriq.Domain.Entities.Fleet;
 using Qubriq.Domain.Entities.LoadPlanning;
+using Qubriq.Domain.Entities.ML;
 using Qubriq.Domain.Entities.Routing;
 using Qubriq.Domain.Entities.Shipments;
 using Qubriq.Domain.Entities.Tracking;
@@ -35,6 +36,7 @@ public class QubriqDbContext : DbContext
     public DbSet<ShipmentTimelineEvent> ShipmentTimelineEvents => Set<ShipmentTimelineEvent>();
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<DeliveryConfirmation> DeliveryConfirmations => Set<DeliveryConfirmation>();
+    public DbSet<MlModelVersion> MlModelVersions => Set<MlModelVersion>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

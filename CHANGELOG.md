@@ -47,3 +47,8 @@ All notable changes to **Qubriq** will be documented in this file.
 - Implemented `Notification` and `DeliveryConfirmation` entities with `AddDelivery` migration.
 - Added configurable `SmtpEmailSender`, in-app notifications, and recipient delivery confirmation (OTP/Signature/PhotoRef) that closes shipments and frees vehicles.
 - Built `DeliveryPage` for notifications and delivery confirmation.
+
+### Phase 9 — AI Predictive Engine (ML.NET)
+- Implemented `Qubriq.ML` (`LogisticsMlEngine`) for delivery delay, vehicle breakdown, and shipment exception binary classification.
+- Added `MlModelVersion` registry in MySQL, training pipeline from real MySQL history, and `insufficient_data` guard.
+- Built `PredictionsPage` for training, model metrics registry, and risk inference.

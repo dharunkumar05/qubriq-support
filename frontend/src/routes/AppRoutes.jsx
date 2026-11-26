@@ -12,6 +12,7 @@ const RoutesPage = lazy(() => import('../pages/RoutesPage'));
 const EWayBillsPage = lazy(() => import('../pages/EWayBillsPage'));
 const TrackingPage = lazy(() => import('../pages/TrackingPage'));
 const DeliveryPage = lazy(() => import('../pages/DeliveryPage'));
+const PredictionsPage = lazy(() => import('../pages/PredictionsPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -82,6 +83,7 @@ export const MODULE_DEFINITIONS = [
     path: '/predictions',
     title: 'AI Predictive Engine',
     roles: ['Admin', 'Dispatcher'],
+    component: PredictionsPage,
     description: 'ML.NET delay, breakdown, and exception risk predictions.',
   },
   {
