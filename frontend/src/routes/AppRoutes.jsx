@@ -5,6 +5,7 @@ import ModulePage from '../pages/ModulePage';
 const LandingPage = lazy(() => import('../pages/LandingPage'));
 const OAuthCallbackPage = lazy(() => import('../pages/OAuthCallbackPage'));
 const UsersPage = lazy(() => import('../pages/UsersPage'));
+const BookingsPage = lazy(() => import('../pages/BookingsPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -19,6 +20,7 @@ export const MODULE_DEFINITIONS = [
     path: '/bookings',
     title: 'Shipment Booking',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer'],
+    component: BookingsPage,
     description: 'Create, edit, and manage cargo bookings.',
   },
   {

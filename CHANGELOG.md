@@ -12,3 +12,8 @@ All notable changes to **Qubriq** will be documented in this file.
 - Implemented `Role`, `User`, `RefreshToken`, and `ExternalLogin` entities with EF Core `InitialAuth` migration.
 - Added JWT bearer authentication, refresh tokens, Google OAuth 2.0 ID-token validation, and `BootstrapSeeder` (roles + env-var Admin).
 - Built `LandingPage` (Sign In / Register / Role Selection / Google OAuth) and Admin `UsersPage`.
+
+### Phase 2 — Shipment Booking
+- Implemented `Shipment` and `CargoItem` entities with EF Core `AddShipments` migration.
+- Added role-scoped shipment CRUD, status lifecycle (`Booked → Planned → Loaded → InTransit → Delivered / Exception / Cancelled`), and cancellation endpoint.
+- Built `BookingsPage` with dynamic cargo item entry and empty/error/loading states.

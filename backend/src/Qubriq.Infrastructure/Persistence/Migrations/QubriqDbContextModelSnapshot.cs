@@ -165,6 +165,135 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.CargoItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<double>("HeightCm")
+                        .HasColumnType("double");
+
+                    b.Property<bool>("IsFragile")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<bool>("IsStackable")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<double>("LengthCm")
+                        .HasColumnType("double");
+
+                    b.Property<int>("Quantity")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ShipmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("WeightKg")
+                        .HasColumnType("double");
+
+                    b.Property<double>("WidthCm")
+                        .HasColumnType("double");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ShipmentId");
+
+                    b.ToTable("CargoItems");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.Shipment", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid?>("AssignedVehicleId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("CustomerUserId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("DeliveryDeadlineUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("DropLatitude")
+                        .HasColumnType("double");
+
+                    b.Property<string>("DropLocation")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("varchar(250)");
+
+                    b.Property<double>("DropLongitude")
+                        .HasColumnType("double");
+
+                    b.Property<double>("PickupLatitude")
+                        .HasColumnType("double");
+
+                    b.Property<string>("PickupLocation")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("varchar(250)");
+
+                    b.Property<double>("PickupLongitude")
+                        .HasColumnType("double");
+
+                    b.Property<string>("Priority")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("RecipientEmail")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("varchar(200)");
+
+                    b.Property<string>("RecipientName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("varchar(120)");
+
+                    b.Property<string>("SenderName")
+                        .IsRequired()
+                        .HasMaxLength(120)
+                        .HasColumnType("varchar(120)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<string>("TrackingCode")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("varchar(40)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TrackingCode")
+                        .IsUnique();
+
+                    b.ToTable("Shipments");
+                });
+
             modelBuilder.Entity("Qubriq.Domain.Entities.Auth.ExternalLogin", b =>
                 {
                     b.HasOne("Qubriq.Domain.Entities.Auth.User", "User")
@@ -198,6 +327,17 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.Navigation("Role");
                 });
 
+            modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.CargoItem", b =>
+                {
+                    b.HasOne("Qubriq.Domain.Entities.Shipments.Shipment", "Shipment")
+                        .WithMany("CargoItems")
+                        .HasForeignKey("ShipmentId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Shipment");
+                });
+
             modelBuilder.Entity("Qubriq.Domain.Entities.Auth.Role", b =>
                 {
                     b.Navigation("Users");
@@ -208,6 +348,11 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.Navigation("ExternalLogins");
 
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.Shipment", b =>
+                {
+                    b.Navigation("CargoItems");
                 });
 #pragma warning restore 612, 618
         }
