@@ -27,3 +27,8 @@ All notable changes to **Qubriq** will be documented in this file.
 - Implemented `LoadPlan`, `LoadPlacement`, and `UnplacedLoadItem` entities with `AddLoadPlanning` migration.
 - Implemented `BinPacker3D` (last-drop-first-in unloading sequence, axle/floor weight distribution, fragility/stackability rules, rotation).
 - Built `CargoViewer3D` (Three.js interactive 3D cargo bay) and `LoadPlanPage` with per-stop color legend.
+
+### Phase 5 — Route Planning
+- Implemented `RoutePlan` and `RouteStop` entities with `AddRouting` migration.
+- Added `IRoutingProvider`, `OpenRouteServiceProvider` (fails clearly with 503 if `ROUTING_API_KEY` is unconfigured), and `RoutePlanningService`.
+- Built `RoutesPage` for multi-stop deadline-aware route computation.

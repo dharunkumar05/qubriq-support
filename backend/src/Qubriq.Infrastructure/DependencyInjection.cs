@@ -4,10 +4,12 @@ using Qubriq.Application.Auth.Interfaces;
 using Qubriq.Application.Auth.Validators;
 using Qubriq.Application.Fleet.Interfaces;
 using Qubriq.Application.LoadPlanning.Interfaces;
+using Qubriq.Application.Routing.Interfaces;
 using Qubriq.Application.Shipments.Interfaces;
 using Qubriq.Infrastructure.Auth;
 using Qubriq.Infrastructure.Fleet;
 using Qubriq.Infrastructure.LoadPlanning;
+using Qubriq.Infrastructure.Routing;
 using Qubriq.Infrastructure.Shipments;
 
 namespace Qubriq.Infrastructure;
@@ -23,6 +25,8 @@ public static class DependencyInjection
         services.AddScoped<IShipmentService, ShipmentService>();
         services.AddScoped<IFleetService, FleetService>();
         services.AddScoped<ILoadPlanningService, LoadPlanningService>();
+        services.AddHttpClient<IRoutingProvider, OpenRouteServiceProvider>();
+        services.AddScoped<IRoutePlanningService, RoutePlanningService>();
         return services;
     }
 }

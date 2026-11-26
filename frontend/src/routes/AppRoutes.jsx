@@ -8,6 +8,7 @@ const UsersPage = lazy(() => import('../pages/UsersPage'));
 const BookingsPage = lazy(() => import('../pages/BookingsPage'));
 const FleetPage = lazy(() => import('../pages/FleetPage'));
 const LoadPlanPage = lazy(() => import('../pages/LoadPlanPage'));
+const RoutesPage = lazy(() => import('../pages/RoutesPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -46,6 +47,7 @@ export const MODULE_DEFINITIONS = [
     path: '/routes',
     title: 'Route Planning',
     roles: ['Admin', 'Dispatcher'],
+    component: RoutesPage,
     description: 'Multi-stop deadline-aware route sequencing.',
   },
   {

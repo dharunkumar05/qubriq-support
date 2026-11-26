@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Qubriq.Domain.Entities.Auth;
 using Qubriq.Domain.Entities.Fleet;
 using Qubriq.Domain.Entities.LoadPlanning;
+using Qubriq.Domain.Entities.Routing;
 using Qubriq.Domain.Entities.Shipments;
 
 namespace Qubriq.Infrastructure.Persistence;
@@ -23,6 +24,8 @@ public class QubriqDbContext : DbContext
     public DbSet<LoadPlan> LoadPlans => Set<LoadPlan>();
     public DbSet<LoadPlacement> LoadPlacements => Set<LoadPlacement>();
     public DbSet<UnplacedLoadItem> UnplacedLoadItems => Set<UnplacedLoadItem>();
+    public DbSet<RoutePlan> RoutePlans => Set<RoutePlan>();
+    public DbSet<RouteStop> RouteStops => Set<RouteStop>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

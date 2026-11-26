@@ -396,6 +396,93 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.ToTable("UnplacedLoadItems");
                 });
 
+            modelBuilder.Entity("Qubriq.Domain.Entities.Routing.RoutePlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("EstimatedArrivalUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("EstimatedDurationMinutes")
+                        .HasColumnType("double");
+
+                    b.Property<string>("ProviderName")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("varchar(60)");
+
+                    b.Property<double>("TotalDistanceKm")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("VehicleId")
+                        .HasColumnType("char(36)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("RoutePlans");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.Routing.RouteStop", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("DeadlineUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("EstimatedArrivalUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<bool>("IsDeadlineMet")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("double");
+
+                    b.Property<string>("LocationName")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("varchar(250)");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("double");
+
+                    b.Property<Guid>("RoutePlanId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("SequenceOrder")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ShipmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("StopType")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar(20)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoutePlanId");
+
+                    b.ToTable("RouteStops");
+                });
+
             modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.CargoItem", b =>
                 {
                     b.Property<Guid>("Id")
@@ -590,6 +677,17 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.Navigation("LoadPlan");
                 });
 
+            modelBuilder.Entity("Qubriq.Domain.Entities.Routing.RouteStop", b =>
+                {
+                    b.HasOne("Qubriq.Domain.Entities.Routing.RoutePlan", "RoutePlan")
+                        .WithMany("Stops")
+                        .HasForeignKey("RoutePlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("RoutePlan");
+                });
+
             modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.CargoItem", b =>
                 {
                     b.HasOne("Qubriq.Domain.Entities.Shipments.Shipment", "Shipment")
@@ -618,6 +716,11 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.Navigation("Placements");
 
                     b.Navigation("UnplacedItems");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.Routing.RoutePlan", b =>
+                {
+                    b.Navigation("Stops");
                 });
 
             modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.Shipment", b =>
