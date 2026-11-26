@@ -1,0 +1,125 @@
+import React, { Suspense, lazy } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import ModulePage from '../pages/ModulePage';
+
+const LandingPage = lazy(() => import('../pages/LandingPage'));
+
+export const MODULE_DEFINITIONS = [
+  {
+    key: 'dashboard',
+    path: '/dashboard',
+    title: 'Dashboard & Analytics',
+    roles: ['Admin', 'Dispatcher', 'BookingCustomer', 'ShipmentRecipient'],
+    description: 'Role-specific operational KPIs and predictions.',
+  },
+  {
+    key: 'bookings',
+    path: '/bookings',
+    title: 'Shipment Booking',
+    roles: ['Admin', 'Dispatcher', 'BookingCustomer'],
+    description: 'Create, edit, and manage cargo bookings.',
+  },
+  {
+    key: 'fleet',
+    path: '/fleet',
+    title: 'Fleet & Capacity',
+    roles: ['Admin', 'Dispatcher'],
+    description: 'Manage vehicles, drivers, and capacity allocation.',
+  },
+  {
+    key: 'load-plan',
+    path: '/load-plan',
+    title: '3D Load Optimization',
+    roles: ['Admin', 'Dispatcher'],
+    description: 'Priority-based 3D bin-packing and axle weight distribution.',
+  },
+  {
+    key: 'routes',
+    path: '/routes',
+    title: 'Route Planning',
+    roles: ['Admin', 'Dispatcher'],
+    description: 'Multi-stop deadline-aware route sequencing.',
+  },
+  {
+    key: 'ewaybills',
+    path: '/ewaybills',
+    title: 'E-Way Bill Compliance',
+    roles: ['Admin', 'Dispatcher', 'BookingCustomer'],
+    description: 'Validity monitoring, risk alerts, and extension requests.',
+  },
+  {
+    key: 'tracking',
+    path: '/tracking',
+    title: 'Real-Time Tracking',
+    roles: ['Admin', 'Dispatcher', 'BookingCustomer', 'ShipmentRecipient'],
+    description: 'Live GPS map, SignalR updates, and shipment timeline.',
+  },
+  {
+    key: 'delivery',
+    path: '/delivery',
+    title: 'Delivery & Notifications',
+    roles: ['Admin', 'Dispatcher', 'BookingCustomer', 'ShipmentRecipient'],
+    description: 'In-app notifications and recipient delivery confirmation.',
+  },
+  {
+    key: 'predictions',
+    path: '/predictions',
+    title: 'AI Predictive Engine',
+    roles: ['Admin', 'Dispatcher'],
+    description: 'ML.NET delay, breakdown, and exception risk predictions.',
+  },
+  {
+    key: 'disruptions',
+    path: '/disruptions',
+    title: 'Disruption Analysis',
+    roles: ['Admin', 'Dispatcher'],
+    description: 'Graph-based hub/route failure impact and recovery plans.',
+  },
+  {
+    key: 'users',
+    path: '/users',
+    title: 'User Management',
+    roles: ['Admin'],
+    description: 'Manage platform users and role assignments.',
+  },
+];
+
+export default function AppRoutes({ user, onAuthSuccess, onLogout }) {
+  return (
+    <Suspense fallback={<div className="main-content">Loading module...</div>}>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            user ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              <LandingPage onAuthSuccess={onAuthSuccess} />
+            )
+          }
+        />
+        {MODULE_DEFINITIONS.map((mod) => {
+          const Component = mod.component;
+          return (
+            <Route
+              key={mod.key}
+              path={mod.path}
+              element={
+                user ? (
+                  Component ? (
+                    <Component user={user} onLogout={onLogout} />
+                  ) : (
+                    <ModulePage title={mod.title} description={mod.description} />
+                  )
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              }
+            />
+          );
+        })}
+        <Route path="*" element={<Navigate to={user ? '/dashboard' : '/'} replace />} />
+      </Routes>
+    </Suspense>
+  );
+}

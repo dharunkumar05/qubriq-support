@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Qubriq.Api/Qubriq.Api.csproj" />
+    <Project Path="src/Qubriq.Application/Qubriq.Application.csproj" />
+    <Project Path="src/Qubriq.Domain/Qubriq.Domain.csproj" />
+    <Project Path="src/Qubriq.Infrastructure/Qubriq.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Qubriq.IntegrationTests/Qubriq.IntegrationTests.csproj" />
+    <Project Path="tests/Qubriq.UnitTests/Qubriq.UnitTests.csproj" />
+  </Folder>
+  <Project Path="../ml/Qubriq.ML/Qubriq.ML.csproj" />
+</Solution>

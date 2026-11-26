@@ -1,0 +1,20 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: qubriq-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_PASSWORD:-Root@123}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-qubriq}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - qubriq_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_PASSWORD:-Root@123}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  qubriq_mysql_data:

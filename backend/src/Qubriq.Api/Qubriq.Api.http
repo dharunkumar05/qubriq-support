@@ -1,0 +1,6 @@
+@Qubriq.Api_HostAddress = http://localhost:5091
+
+GET {{Qubriq.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

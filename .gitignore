@@ -1,0 +1,46 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem
+*.p12
+*.clixml
+_Backups/
+backups/
+*credentials*
+*secret*
+*audit*
+
+# .NET
+bin/
+obj/
+out/
+*.user
+*.suo
+*.cache
+TestResults/
+coverage/
+appsettings.Development.json
+appsettings.*.local.json
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+.vite/
+
+# ML artifacts
+ml/models/*.zip
+!ml/models/.gitkeep
+
+# IDE / OS
+.vs/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
