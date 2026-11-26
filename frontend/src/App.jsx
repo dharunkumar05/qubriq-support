@@ -1,17 +1,32 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { BrowserRouter, NavLink } from 'react-router-dom';
 import AppRoutes, { MODULE_DEFINITIONS } from './routes/AppRoutes';
+import { apiClient, clearTokens, getAccessToken } from './services/apiClient';
 
 export default function App() {
   const [user, setUser] = useState(null);
+  const [initializing, setInitializing] = useState(Boolean(getAccessToken()));
+
+  useEffect(() => {
+    if (!getAccessToken()) return;
+    apiClient.get('/api/auth/me')
+      .then((u) => setUser(u))
+      .catch(() => clearTokens())
+      .finally(() => setInitializing(false));
+  }, []);
 
   const visibleModules = user
     ? MODULE_DEFINITIONS.filter((m) => m.roles.includes(user.role))
     : [];
 
   const handleLogout = () => {
+    clearTokens();
     setUser(null);
   };
+
+  if (initializing) {
+    return <div style={{ minHeight: '100vh', display: 'grid', placeItems: 'center' }}>Restoring session...</div>;
+  }
 
   return (
     <BrowserRouter>
@@ -23,7 +38,7 @@ export default function App() {
               <div>
                 <div style={{ fontWeight: 700 }}>Qubriq</div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-                  {user.role}
+                  {user.fullName} · {user.role}
                 </div>
               </div>
             </div>

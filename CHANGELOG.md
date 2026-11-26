@@ -7,3 +7,8 @@ All notable changes to **Qubriq** will be documented in this file.
 - Initialized repository structure, `.gitignore`, `.env.example`, and `docker-compose.yml`.
 - Created ASP.NET Core 8 Clean Architecture backend (`Domain`, `Application`, `Infrastructure`, `Api`, `tests`) with EF Core 8 + Pomelo MySQL 8, Serilog, Swagger, global exception handling, and `/health` DB verification.
 - Created React + Vite frontend with `apiClient.js`, `AppRoutes.jsx` (lazy-loaded module routes), and responsive layout shell.
+
+### Phase 1 — Auth, OAuth & User Management
+- Implemented `Role`, `User`, `RefreshToken`, and `ExternalLogin` entities with EF Core `InitialAuth` migration.
+- Added JWT bearer authentication, refresh tokens, Google OAuth 2.0 ID-token validation, and `BootstrapSeeder` (roles + env-var Admin).
+- Built `LandingPage` (Sign In / Register / Role Selection / Google OAuth) and Admin `UsersPage`.

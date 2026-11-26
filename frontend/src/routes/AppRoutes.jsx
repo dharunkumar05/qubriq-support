@@ -3,6 +3,8 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import ModulePage from '../pages/ModulePage';
 
 const LandingPage = lazy(() => import('../pages/LandingPage'));
+const OAuthCallbackPage = lazy(() => import('../pages/OAuthCallbackPage'));
+const UsersPage = lazy(() => import('../pages/UsersPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -80,6 +82,7 @@ export const MODULE_DEFINITIONS = [
     path: '/users',
     title: 'User Management',
     roles: ['Admin'],
+    component: UsersPage,
     description: 'Manage platform users and role assignments.',
   },
 ];
@@ -95,6 +98,16 @@ export default function AppRoutes({ user, onAuthSuccess, onLogout }) {
               <Navigate to="/dashboard" replace />
             ) : (
               <LandingPage onAuthSuccess={onAuthSuccess} />
+            )
+          }
+        />
+        <Route
+          path="/oauth/callback"
+          element={
+            user ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              <OAuthCallbackPage onAuthSuccess={onAuthSuccess} />
             )
           }
         />
