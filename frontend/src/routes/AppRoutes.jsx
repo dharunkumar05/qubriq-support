@@ -13,6 +13,8 @@ const EWayBillsPage = lazy(() => import('../pages/EWayBillsPage'));
 const TrackingPage = lazy(() => import('../pages/TrackingPage'));
 const DeliveryPage = lazy(() => import('../pages/DeliveryPage'));
 const PredictionsPage = lazy(() => import('../pages/PredictionsPage'));
+const DisruptionsPage = lazy(() => import('../pages/DisruptionsPage'));
+const DashboardPage = lazy(() => import('../pages/DashboardPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -20,6 +22,7 @@ export const MODULE_DEFINITIONS = [
     path: '/dashboard',
     title: 'Dashboard & Analytics',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer', 'ShipmentRecipient'],
+    component: DashboardPage,
     description: 'Role-specific operational KPIs and predictions.',
   },
   {
@@ -91,6 +94,7 @@ export const MODULE_DEFINITIONS = [
     path: '/disruptions',
     title: 'Disruption Analysis',
     roles: ['Admin', 'Dispatcher'],
+    component: DisruptionsPage,
     description: 'Graph-based hub/route failure impact and recovery plans.',
   },
   {

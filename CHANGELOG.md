@@ -52,3 +52,12 @@ All notable changes to **Qubriq** will be documented in this file.
 - Implemented `Qubriq.ML` (`LogisticsMlEngine`) for delivery delay, vehicle breakdown, and shipment exception binary classification.
 - Added `MlModelVersion` registry in MySQL, training pipeline from real MySQL history, and `insufficient_data` guard.
 - Built `PredictionsPage` for training, model metrics registry, and risk inference.
+
+### Phase 10 — Network Disruption Analysis
+- Implemented `Hub`, `NetworkEdge`, and `DisruptionEvent` entities with `AddDisruptions` migration.
+- Added `NetworkGraphAnalyzer` (Dijkstra shortest-path rerouting excluding failed hubs/edges) and `DisruptionService`.
+- Built `DisruptionsPage` for hub/edge topology management and disruption recovery simulation.
+
+### Phase 11 — Dashboards & Analytics
+- Implemented `AnalyticsController` (`/api/analytics/dashboard`) and `DashboardPage` with role-scoped KPIs.
+- Added `EndToEndLifecycleTests` covering booking → allocation → 3D load plan → E-Way Bill → dispatch → GPS tracking → delivery confirmation → analytics.

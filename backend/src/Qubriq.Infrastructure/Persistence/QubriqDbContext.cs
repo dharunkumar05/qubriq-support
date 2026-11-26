@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Qubriq.Domain.Entities.Auth;
 using Qubriq.Domain.Entities.Compliance;
 using Qubriq.Domain.Entities.Delivery;
+using Qubriq.Domain.Entities.Disruptions;
 using Qubriq.Domain.Entities.Fleet;
 using Qubriq.Domain.Entities.LoadPlanning;
 using Qubriq.Domain.Entities.ML;
@@ -37,6 +38,9 @@ public class QubriqDbContext : DbContext
     public DbSet<Notification> Notifications => Set<Notification>();
     public DbSet<DeliveryConfirmation> DeliveryConfirmations => Set<DeliveryConfirmation>();
     public DbSet<MlModelVersion> MlModelVersions => Set<MlModelVersion>();
+    public DbSet<Hub> Hubs => Set<Hub>();
+    public DbSet<NetworkEdge> NetworkEdges => Set<NetworkEdge>();
+    public DbSet<DisruptionEvent> DisruptionEvents => Set<DisruptionEvent>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

@@ -4,6 +4,7 @@ using Qubriq.Application.Auth.Interfaces;
 using Qubriq.Application.Auth.Validators;
 using Qubriq.Application.Compliance.Interfaces;
 using Qubriq.Application.Delivery.Interfaces;
+using Qubriq.Application.Disruptions.Interfaces;
 using Qubriq.Application.Fleet.Interfaces;
 using Qubriq.Application.LoadPlanning.Interfaces;
 using Qubriq.Application.ML.Interfaces;
@@ -13,6 +14,7 @@ using Qubriq.Application.Tracking.Interfaces;
 using Qubriq.Infrastructure.Auth;
 using Qubriq.Infrastructure.Compliance;
 using Qubriq.Infrastructure.Delivery;
+using Qubriq.Infrastructure.Disruptions;
 using Qubriq.Infrastructure.Fleet;
 using Qubriq.Infrastructure.LoadPlanning;
 using Qubriq.Infrastructure.ML;
@@ -41,6 +43,7 @@ public static class DependencyInjection
         services.AddScoped<IEmailSender, SmtpEmailSender>();
         services.AddScoped<IDeliveryNotificationService, DeliveryNotificationService>();
         services.AddScoped<IMlPredictionService, MlPredictionService>();
+        services.AddScoped<IDisruptionService, DisruptionService>();
         return services;
     }
 }
