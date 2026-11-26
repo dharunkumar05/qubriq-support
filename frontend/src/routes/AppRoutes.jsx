@@ -3,6 +3,18 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import ModulePage from '../pages/ModulePage';
 
 const LandingPage = lazy(() => import('../pages/LandingPage'));
+const OAuthCallbackPage = lazy(() => import('../pages/OAuthCallbackPage'));
+const UsersPage = lazy(() => import('../pages/UsersPage'));
+const BookingsPage = lazy(() => import('../pages/BookingsPage'));
+const FleetPage = lazy(() => import('../pages/FleetPage'));
+const LoadPlanPage = lazy(() => import('../pages/LoadPlanPage'));
+const RoutesPage = lazy(() => import('../pages/RoutesPage'));
+const EWayBillsPage = lazy(() => import('../pages/EWayBillsPage'));
+const TrackingPage = lazy(() => import('../pages/TrackingPage'));
+const DeliveryPage = lazy(() => import('../pages/DeliveryPage'));
+const PredictionsPage = lazy(() => import('../pages/PredictionsPage'));
+const DisruptionsPage = lazy(() => import('../pages/DisruptionsPage'));
+const DashboardPage = lazy(() => import('../pages/DashboardPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -10,6 +22,7 @@ export const MODULE_DEFINITIONS = [
     path: '/dashboard',
     title: 'Dashboard & Analytics',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer', 'ShipmentRecipient'],
+    component: DashboardPage,
     description: 'Role-specific operational KPIs and predictions.',
   },
   {
@@ -17,6 +30,7 @@ export const MODULE_DEFINITIONS = [
     path: '/bookings',
     title: 'Shipment Booking',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer'],
+    component: BookingsPage,
     description: 'Create, edit, and manage cargo bookings.',
   },
   {
@@ -24,6 +38,7 @@ export const MODULE_DEFINITIONS = [
     path: '/fleet',
     title: 'Fleet & Capacity',
     roles: ['Admin', 'Dispatcher'],
+    component: FleetPage,
     description: 'Manage vehicles, drivers, and capacity allocation.',
   },
   {
@@ -31,6 +46,7 @@ export const MODULE_DEFINITIONS = [
     path: '/load-plan',
     title: '3D Load Optimization',
     roles: ['Admin', 'Dispatcher'],
+    component: LoadPlanPage,
     description: 'Priority-based 3D bin-packing and axle weight distribution.',
   },
   {
@@ -38,6 +54,7 @@ export const MODULE_DEFINITIONS = [
     path: '/routes',
     title: 'Route Planning',
     roles: ['Admin', 'Dispatcher'],
+    component: RoutesPage,
     description: 'Multi-stop deadline-aware route sequencing.',
   },
   {
@@ -45,6 +62,7 @@ export const MODULE_DEFINITIONS = [
     path: '/ewaybills',
     title: 'E-Way Bill Compliance',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer'],
+    component: EWayBillsPage,
     description: 'Validity monitoring, risk alerts, and extension requests.',
   },
   {
@@ -52,6 +70,7 @@ export const MODULE_DEFINITIONS = [
     path: '/tracking',
     title: 'Real-Time Tracking',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer', 'ShipmentRecipient'],
+    component: TrackingPage,
     description: 'Live GPS map, SignalR updates, and shipment timeline.',
   },
   {
@@ -59,6 +78,7 @@ export const MODULE_DEFINITIONS = [
     path: '/delivery',
     title: 'Delivery & Notifications',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer', 'ShipmentRecipient'],
+    component: DeliveryPage,
     description: 'In-app notifications and recipient delivery confirmation.',
   },
   {
@@ -66,6 +86,7 @@ export const MODULE_DEFINITIONS = [
     path: '/predictions',
     title: 'AI Predictive Engine',
     roles: ['Admin', 'Dispatcher'],
+    component: PredictionsPage,
     description: 'ML.NET delay, breakdown, and exception risk predictions.',
   },
   {
@@ -73,6 +94,7 @@ export const MODULE_DEFINITIONS = [
     path: '/disruptions',
     title: 'Disruption Analysis',
     roles: ['Admin', 'Dispatcher'],
+    component: DisruptionsPage,
     description: 'Graph-based hub/route failure impact and recovery plans.',
   },
   {
@@ -80,6 +102,7 @@ export const MODULE_DEFINITIONS = [
     path: '/users',
     title: 'User Management',
     roles: ['Admin'],
+    component: UsersPage,
     description: 'Manage platform users and role assignments.',
   },
 ];
@@ -95,6 +118,16 @@ export default function AppRoutes({ user, onAuthSuccess, onLogout }) {
               <Navigate to="/dashboard" replace />
             ) : (
               <LandingPage onAuthSuccess={onAuthSuccess} />
+            )
+          }
+        />
+        <Route
+          path="/oauth/callback"
+          element={
+            user ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              <OAuthCallbackPage onAuthSuccess={onAuthSuccess} />
             )
           }
         />
