@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Qubriq.Domain.Entities.Auth;
 using Qubriq.Domain.Entities.Compliance;
+using Qubriq.Domain.Entities.Delivery;
 using Qubriq.Domain.Entities.Fleet;
 using Qubriq.Domain.Entities.LoadPlanning;
 using Qubriq.Domain.Entities.Routing;
@@ -32,6 +33,8 @@ public class QubriqDbContext : DbContext
     public DbSet<ComplianceAlert> ComplianceAlerts => Set<ComplianceAlert>();
     public DbSet<GpsPing> GpsPings => Set<GpsPing>();
     public DbSet<ShipmentTimelineEvent> ShipmentTimelineEvents => Set<ShipmentTimelineEvent>();
+    public DbSet<Notification> Notifications => Set<Notification>();
+    public DbSet<DeliveryConfirmation> DeliveryConfirmations => Set<DeliveryConfirmation>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

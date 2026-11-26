@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Qubriq.Application.Auth.Interfaces;
 using Qubriq.Application.Auth.Validators;
 using Qubriq.Application.Compliance.Interfaces;
+using Qubriq.Application.Delivery.Interfaces;
 using Qubriq.Application.Fleet.Interfaces;
 using Qubriq.Application.LoadPlanning.Interfaces;
 using Qubriq.Application.Routing.Interfaces;
@@ -10,6 +11,7 @@ using Qubriq.Application.Shipments.Interfaces;
 using Qubriq.Application.Tracking.Interfaces;
 using Qubriq.Infrastructure.Auth;
 using Qubriq.Infrastructure.Compliance;
+using Qubriq.Infrastructure.Delivery;
 using Qubriq.Infrastructure.Fleet;
 using Qubriq.Infrastructure.LoadPlanning;
 using Qubriq.Infrastructure.Routing;
@@ -34,6 +36,8 @@ public static class DependencyInjection
         services.AddScoped<IEWayBillService, EWayBillService>();
         services.AddHostedService<EWayBillMonitorJob>();
         services.AddScoped<ITrackingService, TrackingService>();
+        services.AddScoped<IEmailSender, SmtpEmailSender>();
+        services.AddScoped<IDeliveryNotificationService, DeliveryNotificationService>();
         return services;
     }
 }

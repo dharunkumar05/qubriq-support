@@ -11,6 +11,7 @@ const LoadPlanPage = lazy(() => import('../pages/LoadPlanPage'));
 const RoutesPage = lazy(() => import('../pages/RoutesPage'));
 const EWayBillsPage = lazy(() => import('../pages/EWayBillsPage'));
 const TrackingPage = lazy(() => import('../pages/TrackingPage'));
+const DeliveryPage = lazy(() => import('../pages/DeliveryPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -73,6 +74,7 @@ export const MODULE_DEFINITIONS = [
     path: '/delivery',
     title: 'Delivery & Notifications',
     roles: ['Admin', 'Dispatcher', 'BookingCustomer', 'ShipmentRecipient'],
+    component: DeliveryPage,
     description: 'In-app notifications and recipient delivery confirmation.',
   },
   {

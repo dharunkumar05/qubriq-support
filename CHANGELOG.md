@@ -42,3 +42,8 @@ All notable changes to **Qubriq** will be documented in this file.
 - Implemented `GpsPing` and `ShipmentTimelineEvent` entities with `AddTracking` migration.
 - Added GPS telemetry ingestion, vehicle dispatch, and SignalR `TrackingHub` (`/hubs/tracking`).
 - Built `TrackingPage` with Leaflet + OpenStreetMap live map, SignalR updates, and shipment timeline.
+
+### Phase 8 — Notifications & Delivery Confirmation
+- Implemented `Notification` and `DeliveryConfirmation` entities with `AddDelivery` migration.
+- Added configurable `SmtpEmailSender`, in-app notifications, and recipient delivery confirmation (OTP/Signature/PhotoRef) that closes shipments and frees vehicles.
+- Built `DeliveryPage` for notifications and delivery confirmation.
