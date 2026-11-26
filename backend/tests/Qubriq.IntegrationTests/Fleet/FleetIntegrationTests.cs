@@ -31,14 +31,14 @@ public class FleetIntegrationTests : IClassFixture<QubriqWebApplicationFactory>
 
         var regNo = $"KA{Random.Shared.Next(10, 99)}Q{Random.Shared.Next(1000, 9999)}";
         var vRes = await _client.PostAsJsonAsync("/api/fleet/vehicles",
-            new CreateVehicleRequest(regNo, "Box Truck", 2000, 500, 220, 220));
+            new CreateVehicleRequest(regNo, "Box Truck", 100, 500, 220, 220));
         vRes.StatusCode.Should().Be(HttpStatusCode.Created);
         var vehicle = await vRes.Content.ReadFromJsonAsync<VehicleDto>();
 
         var sRes = await _client.PostAsJsonAsync("/api/shipments",
             new CreateShipmentRequest("S1", "R1", "r1@qubriq.test", "A", "B", 12.9, 77.5, 13.0, 80.2,
                 ShipmentPriority.Critical, DateTime.UtcNow.AddDays(1),
-                [new CargoItemRequest("Crate", 500, 100, 100, 100, 1, false, true)]));
+                [new CargoItemRequest("Crate", 80, 100, 100, 100, 1, false, true)]));
         var shipment = await sRes.Content.ReadFromJsonAsync<ShipmentDto>();
 
         var allocRes = await _client.PostAsJsonAsync("/api/fleet/allocate",

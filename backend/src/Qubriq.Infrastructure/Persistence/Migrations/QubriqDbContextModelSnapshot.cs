@@ -255,6 +255,147 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.ToTable("Vehicles");
                 });
 
+            modelBuilder.Entity("Qubriq.Domain.Entities.LoadPlanning.LoadPlacement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("CargoItemId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("HeightCm")
+                        .HasColumnType("double");
+
+                    b.Property<bool>("IsFragile")
+                        .HasColumnType("tinyint(1)");
+
+                    b.Property<string>("ItemDescription")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<double>("LengthCm")
+                        .HasColumnType("double");
+
+                    b.Property<Guid>("LoadPlanId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Orientation")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("varchar(30)");
+
+                    b.Property<Guid>("ShipmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<int>("StopSequence")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("WeightKg")
+                        .HasColumnType("double");
+
+                    b.Property<double>("WidthCm")
+                        .HasColumnType("double");
+
+                    b.Property<double>("XCm")
+                        .HasColumnType("double");
+
+                    b.Property<double>("YCm")
+                        .HasColumnType("double");
+
+                    b.Property<double>("ZCm")
+                        .HasColumnType("double");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LoadPlanId");
+
+                    b.ToTable("LoadPlacements");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.LoadPlanning.LoadPlan", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<double>("CenterOfGravityXCm")
+                        .HasColumnType("double");
+
+                    b.Property<double>("CenterOfGravityYCm")
+                        .HasColumnType("double");
+
+                    b.Property<double>("CenterOfGravityZCm")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<double>("TotalWeightKg")
+                        .HasColumnType("double");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<Guid>("VehicleId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<double>("VolumeUtilizationPct")
+                        .HasColumnType("double");
+
+                    b.Property<double>("WeightUtilizationPct")
+                        .HasColumnType("double");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("LoadPlans");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.LoadPlanning.UnplacedLoadItem", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("char(36)");
+
+                    b.Property<Guid>("CargoItemId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<string>("ItemDescription")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("varchar(150)");
+
+                    b.Property<Guid>("LoadPlanId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("varchar(250)");
+
+                    b.Property<Guid>("ShipmentId")
+                        .HasColumnType("char(36)");
+
+                    b.Property<DateTime?>("UpdatedAtUtc")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("LoadPlanId");
+
+                    b.ToTable("UnplacedLoadItems");
+                });
+
             modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.CargoItem", b =>
                 {
                     b.Property<Guid>("Id")
@@ -427,6 +568,28 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.Navigation("Driver");
                 });
 
+            modelBuilder.Entity("Qubriq.Domain.Entities.LoadPlanning.LoadPlacement", b =>
+                {
+                    b.HasOne("Qubriq.Domain.Entities.LoadPlanning.LoadPlan", "LoadPlan")
+                        .WithMany("Placements")
+                        .HasForeignKey("LoadPlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LoadPlan");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.LoadPlanning.UnplacedLoadItem", b =>
+                {
+                    b.HasOne("Qubriq.Domain.Entities.LoadPlanning.LoadPlan", "LoadPlan")
+                        .WithMany("UnplacedItems")
+                        .HasForeignKey("LoadPlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("LoadPlan");
+                });
+
             modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.CargoItem", b =>
                 {
                     b.HasOne("Qubriq.Domain.Entities.Shipments.Shipment", "Shipment")
@@ -448,6 +611,13 @@ namespace Qubriq.Infrastructure.Persistence.Migrations
                     b.Navigation("ExternalLogins");
 
                     b.Navigation("RefreshTokens");
+                });
+
+            modelBuilder.Entity("Qubriq.Domain.Entities.LoadPlanning.LoadPlan", b =>
+                {
+                    b.Navigation("Placements");
+
+                    b.Navigation("UnplacedItems");
                 });
 
             modelBuilder.Entity("Qubriq.Domain.Entities.Shipments.Shipment", b =>

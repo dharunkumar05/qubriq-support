@@ -22,3 +22,8 @@ All notable changes to **Qubriq** will be documented in this file.
 - Implemented `Vehicle` and `Driver` entities with EF Core `AddFleet` migration.
 - Added Vehicle/Driver CRUD, driver assignment, and best-fit capacity consolidation engine (weight + volume utilization).
 - Built `FleetPage` with vehicle/driver management, utilization display, and shipment allocation.
+
+### Phase 4 — 3D Load Optimization
+- Implemented `LoadPlan`, `LoadPlacement`, and `UnplacedLoadItem` entities with `AddLoadPlanning` migration.
+- Implemented `BinPacker3D` (last-drop-first-in unloading sequence, axle/floor weight distribution, fragility/stackability rules, rotation).
+- Built `CargoViewer3D` (Three.js interactive 3D cargo bay) and `LoadPlanPage` with per-stop color legend.

@@ -9,6 +9,9 @@ namespace Qubriq.IntegrationTests.Infrastructure;
 
 public class QubriqWebApplicationFactory : WebApplicationFactory<Program>
 {
+    private static readonly object LockObj = new();
+    private static bool _initialized;
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         Env.TraversePath().Load();
@@ -24,6 +27,24 @@ public class QubriqWebApplicationFactory : WebApplicationFactory<Program>
         }
 
         builder.UseEnvironment("Development");
+    }
+
+    protected override void ConfigureClient(HttpClient client)
+    {
+        lock (LockObj)
+        {
+            if (!_initialized)
+            {
+                using var scope = Services.CreateScope();
+                var db = scope.ServiceProvider.GetRequiredService<QubriqDbContext>();
+                db.Database.EnsureDeleted();
+                db.Database.Migrate();
+                var logger = scope.ServiceProvider.GetRequiredService<Microsoft.Extensions.Logging.ILogger<QubriqWebApplicationFactory>>();
+                BootstrapSeeder.SeedAsync(db, logger).GetAwaiter().GetResult();
+                _initialized = true;
+            }
+        }
+        base.ConfigureClient(client);
     }
 
     public async Task ResetDatabaseAsync()

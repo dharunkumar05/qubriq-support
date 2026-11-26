@@ -7,6 +7,7 @@ const OAuthCallbackPage = lazy(() => import('../pages/OAuthCallbackPage'));
 const UsersPage = lazy(() => import('../pages/UsersPage'));
 const BookingsPage = lazy(() => import('../pages/BookingsPage'));
 const FleetPage = lazy(() => import('../pages/FleetPage'));
+const LoadPlanPage = lazy(() => import('../pages/LoadPlanPage'));
 
 export const MODULE_DEFINITIONS = [
   {
@@ -37,6 +38,7 @@ export const MODULE_DEFINITIONS = [
     path: '/load-plan',
     title: '3D Load Optimization',
     roles: ['Admin', 'Dispatcher'],
+    component: LoadPlanPage,
     description: 'Priority-based 3D bin-packing and axle weight distribution.',
   },
   {

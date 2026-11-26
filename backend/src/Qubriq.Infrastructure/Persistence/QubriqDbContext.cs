@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Qubriq.Domain.Entities.Auth;
 using Qubriq.Domain.Entities.Fleet;
+using Qubriq.Domain.Entities.LoadPlanning;
 using Qubriq.Domain.Entities.Shipments;
 
 namespace Qubriq.Infrastructure.Persistence;
@@ -19,6 +20,9 @@ public class QubriqDbContext : DbContext
     public DbSet<CargoItem> CargoItems => Set<CargoItem>();
     public DbSet<Vehicle> Vehicles => Set<Vehicle>();
     public DbSet<Driver> Drivers => Set<Driver>();
+    public DbSet<LoadPlan> LoadPlans => Set<LoadPlan>();
+    public DbSet<LoadPlacement> LoadPlacements => Set<LoadPlacement>();
+    public DbSet<UnplacedLoadItem> UnplacedLoadItems => Set<UnplacedLoadItem>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
